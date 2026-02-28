@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Craft - Your Identity</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific layout for the dashboard */
+        .dashboard-container {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+            align-items: flex-start;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* The AI Logo Grid */
+        #logoGrid {
+            flex: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            background: white;
+            padding: 30px;
+            border: 3px dashed #A67B5B;
+            border-radius: 20px;
+            min-height: 450px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Sidebar for Actions */
+        .sidebar {
+            flex: 1;
+            text-align: left;
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .brand-label {
+            color: #A67B5B;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+        }
+
+        .status-msg {
+            color: #A67B5B;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        /* Selection effect for logos */
+        .selected-logo {
+            border-color: #F8A4B4 !important;
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(248, 164, 180, 0.3);
+        }
+    </style>
+</head>
+<body style="background-color: #EFE3D8; padding: 40px; font-family: 'serif';">
+
+    <div style="text-align: center; max-width: 1200px; margin: auto;">
+        <p class="brand-label">Your Official Identity</p>
+        <h1 id="finalName" style="color: #634832; font-size: 4.5rem; font-style: italic; margin: 10px 0 40px 0;">Brand Name</h1>
+        
+        <div class="dashboard-container">
+            <div id="logoGrid">
+                <div id="loadingPlaceholder">
+                    <div class="spinner"></div>
+                    <p class="status-msg">Groq AI is brainstorming concepts...</p>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <h3 style="color: #634832; margin-top: 0; font-size: 1.5rem;">Brand Toolkit</h3>
+                <p style="color: #A67B5B; font-size: 0.9rem; line-height: 1.6;">
+                    Select your favorite design from the options on the left. Once selected, you can download your official high-resolution PNG.
+                </p>
+                
+                <button id="downloadBtn" class="brown-btn" disabled style="width: 100%; opacity: 0.5; margin-top: 20px; padding: 18px;">
+                    Download Brand Logo
+                </button>
+
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #EFE3D8;">
+                    <p style="font-size: 0.8rem; color: #A67B5B; margin-bottom: 15px;">Not satisfied? Try another round.</p>
+                    <button onclick="location.reload()" style="background: none; border: 1.5px solid #A67B5B; color: #A67B5B; padding: 12px; width: 100%; border-radius: 12px; cursor: pointer; font-weight: bold; transition: 0.3s;">
+                        Regenerate Ideas ↻
+                    </button>
+                    
+                    <button onclick="window.location.href='personal-brand.html'" style="background: none; border: none; color: #634832; width: 100%; margin-top: 15px; cursor: pointer; text-decoration: underline; font-size: 0.9rem;">
+                        ← Edit Brand Details
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="logo-engine.js"></script>
+    
+    <script src="script.js"></script>
+    
+    <script>
+        // Triggered when the page fully loads
+        window.onload = () => {
+            // Update the Heading with the chosen Brand Name
+            const savedName = localStorage.getItem('selectedBrandName') || "Brand Name";
+            document.getElementById('finalName').innerText = savedName.toLowerCase();
+            
+            // Call the function inside logo-engine.js
+            if (typeof getGroqLogoSuggestions === "function") {
+                getGroqLogoSuggestions();
+            } else {
+                console.error("logo-engine.js not found or function missing.");
+            }
+        };
+    </script>
+</body>
+</html>

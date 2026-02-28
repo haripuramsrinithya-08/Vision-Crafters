@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Craft - Personal Brand</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="background-color: #EFE3D8; margin: 0; padding: 40px; font-family: 'Playfair Display', serif;">
+
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; max-width: 1200px; margin: auto;">
+        
+        <div style="width: 45%;">
+            <div style="margin-bottom: 30px;">
+                <label style="color: #A67B5B; display: block; font-weight: bold; margin-bottom: 10px;">Brand Type</label>
+                <input type="text" id="brandType" placeholder="e.g., skincare" style="width: 100%; padding: 15px; border-radius: 12px; border: none; background-color: #D6E6F2;">
+            </div>
+
+            <div style="margin-bottom: 30px;">
+                <label style="color: #A67B5B; display: block; font-weight: bold; margin-bottom: 10px;">Brand Tone</label>
+                <input type="text" id="brandTone" placeholder="e.g., minimal" style="width: 100%; padding: 15px; border-radius: 12px; border: none; background-color: #D6E6F2;">
+            </div>
+
+            <div style="margin-bottom: 30px;">
+                <label style="color: #A67B5B; display: block; font-weight: bold; margin-bottom: 10px;">Customer Preference</label>
+                <textarea id="customerPref" style="width: 100%; height: 120px; padding: 15px; border-radius: 12px; border: none; background-color: #E6D8CC; resize: none;"></textarea>
+            </div>
+        </div>
+
+        <div style="width: 45%;">
+            <h1 style="color: #634832; font-size: 4.5rem; margin-top: 0; margin-bottom: 40px;">Personal Brand</h1>
+
+            <div style="margin-bottom: 30px;">
+                <label style="color: #A67B5B; display: block; font-weight: bold; margin-bottom: 10px;">Target Audience</label>
+                <input type="text" id="targetAudience" placeholder="e.g., women" style="width: 100%; padding: 15px; border-radius: 12px; border: none; background-color: #D6E6F2;">
+            </div>
+
+            <div style="margin-bottom: 30px;">
+                <label style="color: #A67B5B; display: block; font-weight: bold; margin-bottom: 10px;">Colour Preference</label>
+                <input type="text" id="colorPref" placeholder="e.g., black, gold, pink" style="width: 100%; padding: 15px; border-radius: 12px; border: none; background-color: #D6E6F2;">
+            </div>
+
+            <p id="generateBtn" style="color: #634832; font-weight: bold; font-size: 1.2rem; cursor: pointer; text-align: right; margin-top: 20px;">
+                Generate >>
+            </p>
+        </div>
+    </div>
+
+    <div id="resultsSection" style="display: none; margin-top: 80px; text-align: center;">
+        <h2 style="color: #F8A4B4; font-size: 5rem; margin-bottom: 40px; font-style: italic;">Select Your Identity</h2>
+        <div id="suggestionsWrapper" style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; padding: 20px;">
+            </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
